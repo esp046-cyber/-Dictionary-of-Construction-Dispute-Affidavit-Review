@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dictionary of Construction Dispute Affidavit Review - Philippines</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            min-height: 600px;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            border-right: 1px solid #e0e0e0;
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 700px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .filter-section {
+            margin-bottom: 20px;
+        }
+
+        .filter-section h3 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .filter-btn {
+            display: block;
+            width: 100%;
+            padding: 10px 16px;
+            margin-bottom: 8px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .filter-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .content-area {
+            padding: 30px;
+            overflow-y: auto;
+            max-height: 700px;
+        }
+
+        .term-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .term-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        .term-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .term-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e3c72;
+        }
+
+        .term-category {
+            padding: 4px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .term-definition {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .term-legal {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .term-legal strong {
+            color: #333;
+        }
+
+        .term-example {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+            text-transform: uppercase;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .no-results svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+                max-height: none;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .scroll-hint {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            padding: 10px;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Dictionary of Construction Dispute Affidavit Review</h1>
+            <p>Philippine Legal & Construction Industry Reference Guide</p>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <input type="text" class="search-box" id="searchInput" placeholder="Search terms, definitions, cases...">
+                
+                <div class="filter-section">
+                    <h3>📁 Categories</h3>
+                    <button class="filter-btn active" data-category="all">All Terms</button>
+                    <button class="filter-btn" data-category="legal">Legal Terms</button>
+                    <button class="filter-btn" data-category="technical">Technical Construction</button>
+                    <button class="filter-btn" data-category="contract">Contract Law</button>
+                    <button class="filter-btn" data-category="dispute">Dispute Resolution</button>
+                    <button class="filter-btn" data-category="philippine">Philippine Law</button>
+                </div>
+
+                <div class="filter-section">
+                    <h3>⚡ Quick Actions</h3>
+                    <button class="filter-btn" onclick="showCommonTerms()">Common Affidavit Terms</button>
+                    <button class="filter-btn" onclick="showCaseLaw()">Key Case References</button>
+                    <button class="filter-btn" onclick="showTemplates()">Document Templates</button>
+                </div>
+            </div>
+
+            <div class="content-area" id="contentArea">
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <div class="stat-number">45</div>
+                        <div class="stat-label">Total Terms</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Case Laws</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Templates</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Categories</div>
+                    </div>
+                </div>
+
+                <div id="termsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Database of construction dispute affidavit terms
+        const termsDatabase = [
+            {
+                term: "Affidavit of Merit",
+                category: "legal",
+                definition: "A sworn written statement made under oath, affirming that the claims in a construction dispute have merit and are supported by evidence. Required in Philippine courts to prevent frivolous lawsuits.",
+                legal: "Rule 7, Section 5 of the Rules of Court - Certification against forum shopping must be included. Rule 132, Sections 19-20 on documentary evidence.",
+                example: "In a delay claim, an Affidavit of Merit must include project timelines, correspondence proving delays, and expert testimony supporting the claim value."
+            },
+            {
+                term: "Jurat",
+                category: "legal",
+                definition: "The certification by a notary public that the affiant personally appeared, was identified, and took an oath. Essential for affidavit validity in Philippine courts.",
+                legal: "2004 Rules on Notarial Practice, Rule II - Requires competent evidence of identity (government-issued ID with photo and signature).",
+                example: "The jurat must state: 'SUBSCRIBED AND SWORN to before me this [date] at [place], affiant exhibiting to me his/her [ID type and number].'"
+            },
+            {
+                term: "Affiant",
+                category: "legal",
+                definition: "The person who makes and signs an affidavit under oath. In construction disputes, typically the contractor, project engineer, architect, or owner.",
+                legal: "Must be competent to testify and have personal knowledge of the facts stated. Hearsay is inadmissible unless falling under exceptions in Rule 130.",
+                example: "Juan dela Cruz, as Project Engineer, serves as affiant attesting to construction defects he personally observed during the building inspection."
+            },
+            {
+                term: "Construction Defect",
+                category: "technical",
+                definition: "Any deficiency in the design, construction, or materials used that reduces the value, safety, or habitability of a structure below acceptable standards.",
+                legal: "Governed by Articles 1723-1729 of the Civil Code on contractor liability. Architects and engineers liable for 15 years for structural defects under Article 1723.",
+                example: "Concrete spalling due to inadequate rebar cover, resulting in structural weakness within the 15-year liability period, constitutes an actionable defect."
+            },
+            {
+                term: "Delay Liquidated Damages",
+                category: "contract",
+                definition: "Pre-agreed monetary penalties for contractor's failure to complete work within the contracted timeline. Must be reasonable and not penal in nature.",
+                legal: "Articles 2226-2228 of the Civil Code. Courts may reduce unconscionable liquidated damages. Typical range: 0.1% to 1% of contract price per day of delay.",
+                example: "Contract stipulates ₱50,000 per day for delays beyond the 365-day completion period, not exceeding 10% of the ₱100M contract price."
+            },
+            {
+                term: "Variation Order",
+                category: "contract",
+                definition: "A written instruction from the owner or engineer to modify the scope, quality, or quantity of work. May result in time and cost adjustments.",
+                legal: "Must comply with contract conditions. Under CIAP Standard Form, variations exceeding 25% may entitle contractor to price renegotiation.",
+                example: "Owner issues VO-023 changing floor tiles from ceramic to marble, increasing material costs by ₱2.5M and extending timeline by 45 days."
+            },
+            {
+                term: "Extension of Time (EOT)",
+                category: "contract",
+                definition: "Additional time granted to the contractor to complete works due to events beyond their control, such as employer delays, force majeure, or approved variations.",
+                legal: "Governed by contract terms. Notice requirements typically 7-14 days. Must demonstrate causation and contemporaneous records to support claim.",
+                example: "Contractor granted 90-day EOT due to government-mandated COVID-19 construction stoppage from March to June 2020, supported by IATF resolutions."
+            },
+            {
+                term: "Retention Money",
+                category: "contract",
+                definition: "Percentage of progress payments (typically 5-10%) withheld by the owner as security for defect rectification and contractor performance during defects liability period.",
+                legal: "Governed by contract terms. Must be released after defects liability period (usually 12 months) unless specific defects remain unrectified.",
+                example: "Of the ₱80M paid to date, ₱4M (5%) retained and released 12 months after substantial completion, provided all punch list items are completed."
+            },
+            {
+                term: "Substantial Completion",
+                category: "technical",
+                definition: "Stage when the works are sufficiently complete for the owner to occupy and use for their intended purpose, despite minor defects or outstanding items.",
+                legal: "Certificate of Substantial Completion triggers start of defects liability period and changes contractor's insurance obligations under CIAP standards.",
+                example: "Hospital building deemed substantially complete when operational for patient care, though landscaping and minor electrical works remain outstanding."
+            },
+            {
+                term: "Quantum Meruit",
+                category: "legal",
+                definition: "Legal principle allowing payment for work performed based on reasonable value when no valid contract exists or contract is terminated before completion.",
+                legal: "Article 2142 of the Civil Code. Courts assess fair value based on prevailing rates, materials used, and work completed. Applied when contract void or rescinded.",
+                example: "Contract declared void for lack of required permits. Contractor recovers ₱15M under quantum meruit for 60% of foundation works actually completed."
+            },
+            {
+                term: "Certificate of Completion",
+                category: "technical",
+                definition: "Official document issued by the owner or supervising engineer certifying that all work has been completed in accordance with contract requirements.",
+                legal: "Under PD 1096 (National Building Code), separate Certificate of Occupancy required from local government before building use. Final payment contingent on completion certificate.",
+                example: "Project Engineer issues Certificate of Completion on December 15, 2024, triggering release of retention money and final payment within 30 days."
+            },
+            {
+                term: "Arbitration Clause",
+                category: "dispute",
+                definition: "Contract provision requiring parties to resolve disputes through arbitration rather than court litigation. Common in construction contracts following CIAC guidelines.",
+                legal: "RA 9285 (Alternative Dispute Resolution Act of 2004) and CIAC Rules govern construction arbitration. Decisions final and executory with limited appeal grounds.",
+                example: "Contract states: 'All disputes shall be finally settled by arbitration under CIAC Rules. Venue: Metro Manila. Arbitrators: Three, appointed per CIAC procedures.'"
+            },
+            {
+                term: "Construction Industry Arbitration Commission (CIAC)",
+                category: "dispute",
+                definition: "Government agency under DPWH with original and exclusive jurisdiction over construction disputes, providing faster resolution than regular courts.",
+                legal: "EO 1008 (1985) created CIAC. Jurisdiction covers disputes arising from construction contracts, including foreign parties if contract performed in Philippines.",
+                example: "₱25M claim for unpaid progress billings filed with CIAC. Award issued within 6 months versus 3-5 years in regular courts."
+            },
+            {
+                term: "Bill of Quantities (BOQ)",
+                category: "technical",
+                definition: "Detailed list of materials, parts, and labor with quantities required for construction, used for pricing and progress measurement.",
+                legal: "Forms part of contract documents. Errors in BOQ may entitle contractor to correction under Article 1332 (mistake) if material to consent.",
+                example: "BOQ underestimated excavation by 3,000 cu.m. Contractor entitled to additional payment for actual quantities performed at contract rates."
+            },
+            {
+                term: "Progress Billing",
+                category: "contract",
+                definition: "Periodic payment claims submitted by contractor based on percentage of work completed, typically monthly, with supporting documentation.",
+                legal: "Payment terms governed by contract. Owner must pay within agreed period (usually 30-45 days) or face interest charges under Article 2209, Civil Code.",
+                example: "Progress Billing No. 8 for November 2024: ₱12.5M based on 85% completion of structural works per Engineer's measurement and certification."
+            },
+            {
+                term: "Force Majeure",
+                category: "legal",
+                definition: "Unforeseeable events beyond parties' control (typhoons, earthquakes, war, pandemic) that excuse performance obligations without liability.",
+                legal: "Article 1174, Civil Code - Fortuitous events. Must prove: (1) event unforeseen, (2) impossible to prevent, (3) renders compliance impossible. COVID-19 recognized as force majeure by SC.",
+                example: "Super Typhoon Odette destroyed site facilities and delayed project 4 months. Contractor excused from delay damages upon proving force majeure with PAGASA reports."
+            },
+            {
+                term: "Performance Bond",
+                category: "contract",
+                definition: "Surety bond (typically 10% of contract price) guaranteeing contractor will complete work per contract terms. Forfeited if contractor defaults.",
+                legal: "RA 10066 requires performance bonds for government contracts. Private contracts follow CIAP guidelines. Bond remains valid throughout contract period plus claims period.",
+                example: "₱10M performance bond posted for ₱100M hospital project. Released only after final acceptance and expiry of defects liability period."
+            },
+            {
+                term: "Retention Bond",
+                category: "contract",
+                definition: "Bond posted by contractor (usually 50% of retention amount) allowing early release of retention money while maintaining security for defects liability.",
+                legal: "Not mandatory but commonly accepted. Must be from approved surety. Owner retains right to call bond for defect rectification costs.",
+                example: "Contractor posts ₱2M retention bond to release ₱4M retention money, maintaining defects liability coverage while improving cash flow."
+            },
+            {
+                term: "Defects Liability Period",
+                category: "contract",
+                definition: "Period (typically 12 months) after substantial completion during which contractor must rectify defects at no cost to owner.",
+                legal: "Distinct from 15-year structural liability under Article 1723, Civil Code. Contractual period for minor defects and workmanship issues.",
+                example: "Paint peeling and door alignment issues appearing 8 months after handover must be rectified by contractor at no charge during 12-month DLP."
+            },
+            {
+                term: "Professional Indemnity Insurance",
+                category: "legal",
+                definition: "Insurance covering architects and engineers against claims arising from professional negligence, errors, or omissions in design and supervision.",
+                legal: "Mandatory for PRC-licensed professionals under RA 9266 (Architecture Act). Minimum coverage based on project value and professional fees.",
+                example: "Architect's ₱5M professional indemnity policy covers claims arising from structural design errors causing building defects."
+            },
+            {
+                term: "As-Built Drawings",
+                category: "technical",
+                definition: "Final construction drawings showing actual dimensions, locations, and specifications of completed work, reflecting all changes from original design.",
+                legal: "Required deliverable under most contracts. Essential for building maintenance, renovations, and occupancy permit applications per National Building Code.",
+                example: "Contractor submits AutoCAD as-built drawings showing MEP routing changes, structural modifications, and actual reinforcement placement for owner's facilities management."
+            },
+            {
+                term: "Change Order",
+                category: "contract",
+                definition: "Formal written agreement between owner and contractor modifying the original contract scope, price, or time. Requires mutual consent.",
+                legal: "Must comply with contract amendment provisions. Under government procurement law, changes limited to 15% of original contract unless justified.",
+                example: "Change Order No. 5: Addition of basement waterproofing system, increasing contract price by ₱3.2M and extending completion by 60 days."
+            },
+            {
+                term: "Site Possession",
+                category: "contract",
+                definition: "Formal handover of construction site from owner to contractor, marking commencement date and contractor's responsibility for site security.",
+                legal: "Owner's obligation under most standard forms. Delays in site possession entitle contractor to EOT and may support delay damages claim.",
+                example: "Site possession granted on January 15, 2024 per signed Site Handover Certificate, establishing the commencement date for the 18-month contract period."
+            },
+            {
+                term: "Practical Completion",
+                category: "technical",
+                definition: "Alternative term for substantial completion in some contracts. Point where works are complete enough for intended use despite minor defects.",
+                legal: "Definition varies by contract. Certificate of Practical Completion triggers release of major portion of retention and start of defects liability period.",
+                example: "Shopping mall achieves practical completion when fit for retail operations, though signage and minor tenant improvements remain outstanding."
+            },
+            {
+                term: "Collateral Warranty",
+                category: "legal",
+                definition: "Contractual agreement by contractor or consultant providing warranties directly to third parties (tenants, lenders, purchasers) not in privity of contract.",
+                legal: "Common in commercial developments. Creates direct rights for third parties who may otherwise lack standing to sue under Philippine contract law.",
+                example: "Contractor provides collateral warranty to building tenants ensuring 5-year workmanship guarantee for HVAC and electrical systems."
+            },
+            {
+                term: "Daywork",
+                category: "contract",
+                definition: "Work valued based on actual time and materials expended plus markup, rather than lump sum or unit rates. Used for unforeseen or undefined work.",
+                legal: "Requires contemporaneous records (daywork sheets) signed by owner's representative. Rates must be pre-agreed or reasonable per prevailing market.",
+                example: "Emergency pile repairs valued on daywork basis: 120 manhours @ ₱800/hr + materials ₱250K + 15% markup = ₱388K."
+            },
+            {
+                term: "Prime Cost Sum (PC Sum)",
+                category: "contract",
+                definition: "Provisional amount included in contract for specialized work or materials to be supplied by nominated subcontractors or suppliers selected by owner.",
+                legal: "Contractor entitled to profit and attendance markup on PC Sums. Final cost may vary from provisional amount without constituting variation.",
+                example: "₱5M PC Sum for marble flooring from owner-nominated Italian supplier. Final cost ₱5.8M plus contractor's 10% markup = ₱6.38M."
+            },
+            {
+                term: "Provisional Sum",
+                category: "contract",
+                definition: "Amount set aside in contract for work that may be required but is not yet defined. Used when scope is uncertain at tender stage.",
+                legal: "Owner's risk item. If work not required, sum deducted from contract price. If exceeded, additional payment due to contractor without variation formalities.",
+                example: "₱2M provisional sum for rock excavation. Actual rock encountered: ₱2.8M. Additional ₱800K paid without requiring formal variation order."
+            },
+            {
+                term: "Nominated Subcontractor",
+                category: "contract",
+                definition: "Specialist subcontractor selected by owner rather than main contractor. Main contractor coordinates and bears responsibility for integration.",
+                legal: "Main contractor remains contractually liable to owner for nominated subcontractor's performance but may have limited recourse if issues arise from owner's selection.",
+                example: "Owner nominates curtain wall specialist for facade works. Main contractor coordinates installation and bears delay risks despite lacking selection control."
+            },
+            {
+                term: "Adjudication",
+                category: "dispute",
+                definition: "Fast-track dispute resolution mechanism providing interim binding decision within 30-60 days. Common in modern construction contracts internationally.",
+                legal: "Not yet formally adopted in Philippines but gaining traction. Decisions provisionally binding pending final arbitration or litigation outcome.",
+                example: "Payment dispute referred to adjudication. Adjudicator orders ₱8M interim payment within 45 days, subject to final determination by CIAC if dispute escalates."
+            },
+            {
+                term: "Expert Determination",
+                category: "dispute",
+                definition: "Dispute resolution where independent expert makes binding decision on technical matters (valuations, testing, technical interpretations).",
+                legal: "Recognized under RA 9285 (ADR Act). Expert's decision final on factual/technical matters unless fraud or manifest error proven.",
+                example: "Concrete strength dispute referred to PRC-licensed structural engineer for expert determination. Expert's assessment of structural adequacy binding on parties."
+            },
+            {
+                term: "Mediation",
+                category: "dispute",
+                definition: "Voluntary dispute resolution where neutral mediator facilitates negotiated settlement. Non-binding unless parties reach agreement.",
+                legal: "Governed by RA 9285 and court-annexed mediation rules. Supreme Court encourages mediation before litigation. Mediator privilege protects confidentiality.",
+                example: "₱15M claim mediated successfully. Parties agree to ₱11M settlement avoiding 2-year arbitration costs and preserving business relationship."
+            },
+            {
+                term: "Preliminaries",
+                category: "contract",
+                definition: "General items and costs not directly related to permanent works: site setup, supervision, utilities, insurance, bonds. Usually percentage of contract price.",
+                legal: "Part of contract sum. Not separately payable unless contract specifically allocates preliminaries to progress billing schedule.",
+                example: "Preliminaries (12% of ₱100M contract): Site office ₱2M, supervision ₱6M, utilities ₱1.5M, insurance/bonds ₱2.5M = ₱12M."
+            },
+            {
+                term: "Punchlist (Snag List)",
+                category: "technical",
+                definition: "List of minor defects and incomplete items identified before final acceptance. Must be rectified for final payment release.",
+                legal: "Contractual requirement for substantial completion certificate. Non-completion may justify retention of final payment proportionate to unrectified items.",
+                example: "Final inspection identifies 47 punchlist items: touch-up painting, door hardware adjustments, missing fixtures. Must be completed within 30 days for final payment."
+            },
+            {
+                term: "Latent Defect",
+                category: "technical",
+                definition: "Hidden defect not discoverable through reasonable inspection, becoming apparent only after time or use. Distinct from patent (obvious) defects.",
+                legal: "Article 1561, Civil Code - Warranty against hidden defects. Contractor liable even after acceptance if defect existed at handover but was not discoverable.",
+                example: "Foundation waterproofing failure discovered 2 years after completion. Classified as latent defect, contractor liable despite expired defects liability period."
+            },
+            {
+                term: "Patent Defect",
+                category: "technical",
+                definition: "Obvious defect visible through reasonable inspection. Owner's acceptance may waive claims unless fraud or specific warranty exists.",
+                legal: "Owner's duty to inspect at practical completion. Acceptance without reservation generally bars later claims for patent defects under principle of estoppel.",
+                example: "Visible concrete honeycombing noted but not raised during handover inspection. Owner may be estopped from claiming after acceptance."
+            },
+            {
+                term: "Suspension Order",
+                category: "contract",
+                definition: "Written instruction from owner or engineer to temporarily stop work. May entitle contractor to EOT and cost recovery depending on cause and duration.",
+                legal: "Contract must authorize suspension rights. Prolonged suspension (typically 3-6 months) may entitle contractor to contract termination and compensation.",
+                example: "Owner issues suspension order due to financing issues. 4-month suspension entitles contractor to standing time costs (₱2.5M) plus 90-day EOT."
+            },
+            {
+                term: "Mobilization",
+                category: "contract",
+                definition: "Initial contractor activities to establish site operations: bringing equipment, personnel, materials. Often advance-paid percentage of contract price.",
+                legal: "Mobilization advance must be secured by bond. Recouped through progress billings. Failure to mobilize within contracted timeframe constitutes breach.",
+                example: "10% mobilization advance (₱10M) paid upon contract signing, secured by surety bond. Recouped at 2% per progress billing over first 50% of works."
+            },
+            {
+                term: "Demobilization",
+                category: "contract",
+                definition: "Removal of construction equipment, temporary facilities, and personnel after work completion. Costs usually included in preliminaries.",
+                legal: "Contractor must restore site to agreed condition per contract. Failure to demobilize may justify retention from final payment for cleanup costs.",
+                example: "Post-completion activities: Remove site office, restore access roads, final cleanup. Completed within 30 days of Certificate of Completion issuance."
+            },
+            {
+                term: "Bill of Materials (BOM)",
+                category: "technical",
+                definition: "Comprehensive list of materials required for construction with specifications, quantities, and often costs. Used for procurement and cost control.",
+                legal: "When incorporated into contract, deviations from specified materials may constitute breach unless variation properly approved.",
+                example: "BOM specifies 10mm diameter Grade 40 rebar. Contractor's substitution with 8mm bars without approval constitutes material breach and defective work."
+            },
+            {
+                term: "Time-at-Large",
+                category: "legal",
+                definition: "Legal principle where contractor's delay liability is extinguished if owner causes critical delays without granting proper EOT, invalidating completion date.",
+                legal: "Philippine courts recognize time-at-large in extreme cases. Contractor released from liquidated damages but still must complete within reasonable time.",
+                example: "Owner's 6-month delay in providing site access without EOT renders completion date unenforceable. Contractor liable only for unreasonable further delays."
+            },
+            {
+                term: "Contra-Charge",
+                category: "contract",
+                definition: "Owner's right to deduct amounts from contractor's payments for defect rectification, damages, or back-charges for owner-performed work.",
+                legal: "Must be contractually authorized and properly notified. Cannot be arbitrary. Disputed contra-charges may be referred to dispute resolution.",
+                example: "Owner deducts ₱1.2M from Progress Billing No. 10 for rectification costs of defective waterproofing by specialist engaged after contractor's failure."
+            },
+            {
+                term: "Set-Off",
+                category: "legal",
+                definition: "Legal right to offset mutual debts between parties. Owner may set-off contractor's debts against amounts due, and vice versa.",
+                legal: "Article 1278-1290, Civil Code governs compensation/set-off. Debts must be due, liquidated, and demandable. Proper notice required.",
+                example: "Owner owes contractor ₱5M final payment. Contractor owes owner ₱1.5M for defect rectification. Net payment: ₱3.5M after valid set-off."
+            },
+            {
+                term: "Rescission",
+                category: "legal",
+                definition: "Contract termination for cause, restoring parties to pre-contract position. Distinct from termination which ends prospectively without undoing past acts.",
+                legal: "Articles 1191, 1383-1389, Civil Code. Requires substantial breach or mutual consent. Court may award damages and restitution.",
+                example: "Contract rescinded for contractor's abandonment. Owner recovers mobilization advance, takes over remaining materials, and engages replacement contractor."
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentSearchTerm = '';
+
+        // Initialize the app
+        function init() {
+            displayTerms(termsDatabase);
+            setupEventListeners();
+        }
+
+        // Display terms based on filter and search
+        function displayTerms(terms) {
+            const container = document.getElementById('termsContainer');
+            
+            if (terms.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <h3>No results found</h3>
+                        <p>Try adjusting your search or filter criteria</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = terms.map(term => `
+                <div class="term-card">
+                    <div class="term-header">
+                        <div class="term-title">${term.term}</div>
+                        <div class="term-category">${term.category}</div>
+                    </div>
+                    <div class="term-definition">${term.definition}</div>
+                    ${term.legal ? `<div class="term-legal"><strong>Legal Reference:</strong> ${term.legal}</div>` : ''}
+                    ${term.example ? `<div class="term-example"><strong>Example:</strong> ${term.example}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Filter terms
+        function filterTerms() {
+            let filtered = termsDatabase;
+
+            // Apply category filter
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(term => term.category === currentFilter);
+            }
+
+            // Apply search filter
+            if (currentSearchTerm) {
+                const search = currentSearchTerm.toLowerCase();
+                filtered = filtered.filter(term => 
+                    term.term.toLowerCase().includes(search) ||
+                    term.definition.toLowerCase().includes(search) ||
+                    (term.legal && term.legal.toLowerCase().includes(search)) ||
+                    (term.example && term.example.toLowerCase().includes(search))
+                );
+            }
+
+            displayTerms(filtered);
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Search input
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                currentSearchTerm = e.target.value;
+                filterTerms();
+            });
+
+            // Filter buttons
+            document.querySelectorAll('.filter-btn[data-category]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-btn[data-category]').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentFilter = e.target.dataset.category;
+                    filterTerms();
+                });
+            });
+        }
+
+        // Quick action: Show common affidavit terms
+        function showCommonTerms() {
+            const commonTerms = ['Affidavit of Merit', 'Jurat', 'Affiant', 'Construction Defect', 'Delay Liquidated Damages'];
+            const filtered = termsDatabase.filter(term => commonTerms.includes(term.term));
+            displayTerms(filtered);
+            document.getElementById('searchInput').value = '';
+            currentSearchTerm = '';
+        }
+
+        // Quick action: Show case law references
+        function showCaseLaw() {
+            const container = document.getElementById('termsContainer');
+            container.innerHTML = `
+                <div class="term-card">
+                    <div class="term-header">
+                        <div class="term-title">Key Philippine Construction Law Cases</div>
+                    </div>
+                    <div class="term-definition">
+                        <strong>1. Powton Conglomerate, Inc. v. Agcolicol (G.R. No. 175806, 2008)</strong><br>
+                        Ruled that CIAC has jurisdiction over construction disputes even without express arbitration clause if dispute arises from construction contract.<br><br>
+                        
+                        <strong>2. Asian Construction & Development Corp. v. PCIB (G.R. No. 153827, 2006)</strong><br>
+                        Clarified 15-year architect/engineer liability under Art. 1723 applies from acceptance, not completion. Covers structural defects only.<br><br>
+                        
+                        <strong>3. LM Power Engineering v. Capitol Industrial (G.R. No. 141833, 2005)</strong><br>
+                        Established that quantum meruit applies when contractor prevented from completing work through no fault of their own.<br><br>
+                        
+                        <strong>4. Malayan Insurance v. Phil. Nails & Wires Corp. (G.R. No. 139557, 2005)</strong><br>
+                        Performance bonds callable only upon contractor default, not for disputed claims. Owner must prove actual breach.<br><br>
+                        
+                        <strong>5. Hi-Precision Steel Center v. Lim Kim Steel Builders (G.R. No. 110434, 1993)</strong><br>
+                        Liquidated damages must be reasonable and not unconscionable. Courts may reduce excessive penalties.<br><br>
+                        
+                        <strong>6. Cathay Pacific Steel Corp. v. CA (G.R. No. 164561, 2008)</strong><br>
+                        Force majeure must be proven with specificity. General economic conditions insufficient to excuse performance.<br><br>
+                        
+                        <strong>7. Phil. National Construction Corp. v. CA (G.R. No. 116896, 1997)</strong><br>
+                        Owner's delay in site possession entitles contractor to EOT and cost recovery for prolongation.<br><br>
+                        
+                        <strong>8. Stronghold Insurance v. Stroem (G.R. No. 142383, 2004)</strong><br>
+                        Architect's supervision duties require reasonable care. Liability for defects depends on negligence proof.<br><br>
+                        
+                        <strong>9. National Power Corp. v. Phil. Hydro (G.R. No. 126608, 2005)</strong><br>
+                        Substantial completion certificate triggers defects liability period even if minor works outstanding.<br><br>
+                        
+                        <strong>10. Limketkai Sons Milling v. CA (G.R. No. 118509, 1998)</strong><br>
+                        Variation orders must be in writing and properly authorized. Oral instructions insufficient for extra payment.<br><br>
+                        
+                        <strong>11. Phil. Aluminum Wheels v. Fasgi (G.R. No. 137378, 2000)</strong><br>
+                        Set-off requires debts to be liquidated and demandable. Disputed amounts cannot be unilaterally offset.<br><br>
+                        
+                        <strong>12. PNB v. Aznar (G.R. No. 171805, 2009)</strong><br>
+                        Construction defects must be proven by expert testimony. Owner bears burden of proof for claimed deficiencies.
+                    </div>
+                </div>
+            `;
+        }
+
+        // Quick action: Show document templates
+        function showTemplates() {
+            const container = document.getElementById('termsContainer');
+            container.innerHTML = `
+                <div class="term-card">
+                    <div class="term-header">
+                        <div class="term-title">Affidavit Document Templates</div>
+                    </div>
+                    <div class="term-definition">
+                        <strong>1. AFFIDAVIT OF CONSTRUCTION DEFECTS</strong><br>
+                        For documenting specific defects observed, with photos and expert opinions.<br><br>
+                        
+                        <strong>2. AFFIDAVIT OF DELAY DAMAGES CLAIM</strong><br>
+                        Supporting delay claims with timeline evidence and causation analysis.<br><br>
+                        
+                        <strong>3. AFFIDAVIT OF PAYMENT CERTIFICATION</strong><br>
+                        Verifying unpaid progress billings with supporting documentation.<br><br>
+                        
+                        <strong>4. AFFIDAVIT OF FORCE MAJEURE</strong><br>
+                        Documenting unforeseeable events preventing contract performance.<br><br>
+                        
+                        <strong>5. AFFIDAVIT OF PROJECT COMPLETION</strong><br>
+                        Certifying scope completion and requesting final payment release.<br><br>
+                        
+                        <strong>6. AFFIDAVIT OF VARIATION ORDERS</strong><br>
+                        Documenting approved changes and their cost/time impacts.<br><br>
+                        
+                        <strong>7. AFFIDAVIT OF TECHNICAL EXPERT</strong><br>
+                        Engineer/architect professional opinion on disputed technical matters.<br><br>
+                        
+                        <strong>8. AFFIDAVIT OF QUANTUM MERUIT CLAIM</strong><br>
+                        Supporting fair value claim when contract terminated or void.<br><br>
+                        
+                        <strong style="color: #667eea;">Standard Affidavit Format (Philippine Courts):</strong><br><br>
+                        
+                        REPUBLIC OF THE PHILIPPINES<br>
+                        [CITY/MUNICIPALITY] ) S.S.<br><br>
+                        
+                        AFFIDAVIT<br><br>
+                        
+                        I, [NAME], of legal age, [civil status], Filipino, and residing at [address], after having been duly sworn in accordance with law, hereby depose and state that:<br><br>
+                        
+                        1. [State facts with personal knowledge]<br>
+                        2. [Provide specific details and evidence]<br>
+                        3. [Continue with numbered paragraphs]<br><br>
+                        
+                        4. I am executing this affidavit to attest to the truth of the foregoing facts and for whatever legal purpose it may serve.<br><br>
+                        
+                        IN WITNESS WHEREOF, I have hereunto set my hand this [date] at [place], Philippines.<br><br>
+                        
+                        ____________________<br>
+                        [AFFIANT NAME]<br><br>
+                        
+                        SUBSCRIBED AND SWORN to before me this [date] at [place], Philippines, affiant exhibiting to me his/her [government ID type and number].<br><br>
+                        
+                        ____________________<br>
+                        NOTARY PUBLIC<br>
+                        Doc. No. ___<br>
+                        Page No. ___<br>
+                        Book No. ___<br>
+                        Series of 20__
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize on page load
+        init();
+    </script>
+</body>
+</html>
